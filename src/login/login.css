@@ -1,0 +1,21 @@
+form input{
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+   padding: 8px;
+     border-bottom: 2px solid hsl(196, 33%, 40%);
+    border-top: none;
+     border-left: none;
+      border-right: none;
+      border-radius: 5px;
+}
+form button{
+
+    background-color:hsl(196, 33%, 40%) ;
+    color: azure;
+    border-radius: 5px;
+    justify-content: center;
+}
+h2{
+   margin-bottom: 15px;
+}

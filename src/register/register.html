@@ -1,0 +1,19 @@
+
+<div class=" d-flex justify-content-center align-items-center mt-2 ">
+    <div class="shadow-sm bg-body-tertiary rounded p-4">
+      <h2 class="Register">Register</h2>
+<form   (submit)=" register(); $event.preventDefault()">
+    <div>
+    <input type="text" [(ngModel)]="username" name="username" placeholder="Username">
+     </div>
+    <div>
+    <input type="password" [(ngModel)]="password" name="password" placeholder="Password">
+         </div>
+    <button class="btn btn-sm"type="submit" > Register</button>
+
+  <p *ngIf="error" style="color:red">{{ error }}</p>
+  <p *ngIf="success" style="color:green">{{ success }}</p>
+
+</form>
+</div>
+</div>

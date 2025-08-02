@@ -1,0 +1,97 @@
+<table class="table">
+  <thead>
+    <tr>
+      <th>Username</th>
+      <th>First Name</th>
+      <th>Last Name</th>
+      <th>Email</th>
+      <th>Phone Number</th>
+      <th>Blocked</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of users">
+      <td>{{ user.username }}</td>
+      <td>{{ user.firstName }}</td>
+      <td>{{ user.lastName }}</td>
+      <td>{{ user.email }}</td>
+      <td>{{ user.phoneNumber }}</td>
+      <td>{{ user.isBlocked ? 'Yes' : 'No' }}</td>
+      <td>
+        <button
+          class="btn btn-sm btn-primary"
+          (click)="openEditModal(user)"
+          [disabled]="!canEdit(user)"
+        >
+          Edit
+        </button>
+        <button *ngIf="!user.isBlocked" class="btn btn-sm btn-warning" (click)="blockUser(user)">Block</button>
+        <button *ngIf="user.isBlocked" class="btn btn-sm btn-success" (click)="unblockUser(user)">Unblock</button>
+        <button class="btn btn-sm btn-info" (click)="promoteUser(user)" [disabled]="user.role === 1">Promote</button>
+        <button class="btn btn-sm btn-secondary" (click)="demoteUser(user)" [disabled]="user.role !== 1">Demote</button>
+        <button class="btn btn-sm btn-danger" (click)="deleteUser(user)">Delete</button>
+         </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Custom Modal -->
+<div
+  class="modal-backdrop"
+  *ngIf="isEditModalVisible"
+  (click)="closeEditModal()"
+  style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1040;"
+></div>
+
+<div
+  class="modal"
+  *ngIf="isEditModalVisible"
+  style="display: block; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+         background: white; padding: 20px; border-radius: 5px; box-shadow: 0 0 10px rgba(0,0,0,0.25);
+         z-index: 1050; width: 400px;"
+>
+  <h3>Edit User</h3>
+  <form (ngSubmit)="saveUser()">
+    <div class="mb-2">
+      <label>First Name</label>
+      <input
+        [(ngModel)]="editedUser!.firstName"
+        name="firstName"
+        class="form-control"
+        required
+      />
+    </div>
+    <div class="mb-2">
+      <label>Last Name</label>
+      <input
+        [(ngModel)]="editedUser!.lastName"
+        name="lastName"
+        class="form-control"
+        required
+      />
+    </div>
+    <div class="mb-2">
+      <label>Email</label>
+      <input
+        [(ngModel)]="editedUser!.email"
+        name="email"
+        type="email"
+        class="form-control"
+        required
+      />
+    </div>
+    <div class="mb-2">
+      <label>Phone Number</label>
+      <input
+        [(ngModel)]="editedUser!.phoneNumber"
+        name="phoneNumber"
+        class="form-control"
+      />
+    </div>
+    <div class="d-flex justify-content-end">
+      <button type="button" class="btn btn-secondary me-2" (click)="closeEditModal()">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save</button>
+    </div>
+  </form>
+</div>
